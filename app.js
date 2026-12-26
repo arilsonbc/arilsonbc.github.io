@@ -531,6 +531,33 @@
     return el('div', { className: 'lang-meter' }, [bar, labels]);
   }
 
+  const pengu = {
+    title: 'PenguGG', repoName: 'PenguGG', category: 'web',
+    categoryLabel: 'Web', categoryLabelEn: 'Web',
+    summary: 'Converse por voz e chat e compartilhe a tela enquanto joga com os amigos.',
+    summaryEn: 'Talk, chat and share your screen while playing with friends.',
+    highlights: ['Disponível no Windows e no navegador.'],
+    highlightsEn: ['Available on Windows and in the browser.'],
+    stack: ['Windows', 'Web'], languages: {}, liveUrl: 'https://transmissaodosguri.pages.dev/'
+  };
+  data.projects.unshift(pengu);
+
+  function siteUrl(value) {
+    if (!value || value.startsWith('#')) return '';
+    try {
+      const url = new URL(value);
+      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
+          /(^|\.)github\.com$/.test(url.hostname)) return '';
+      return url.href;
+    } catch { return ''; }
+  }
+  function siteLink(url, text, className) {
+    return el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', className, text });
+  }
+  function openSiteLabel(proj) {
+    return (state.lang === 'en' ? 'Open site' : 'Abrir site') + ' ↗';
+  }
+
   function renderProjects() {
     const grid = document.getElementById('projects-grid');
     const empty = document.getElementById('projects-empty');
@@ -561,15 +588,16 @@
     empty.hidden = filtered.length > 0;
 
     filtered.forEach((proj) => {
+      const site = siteUrl(proj.liveUrl);
       const badges = [];
       if (proj.releaseTag) {
         badges.push(el('span', { className: 'badge-pill is-release', text: proj.releaseTag }));
-      } else if (proj.liveUrl && proj.liveUrl !== '#cofre') {
+      } else if (site) {
         badges.push(el('span', { className: 'badge-pill is-live', text: 'LIVE' }));
       }
       if (proj.stars > 0) {
         badges.push(el('span', { className: 'badge-pill is-star', text: `★ ${proj.stars}` }));
-      } else {
+      } else if (proj.updated) {
         badges.push(el('span', { className: 'badge-pill', text: formatDateLocale(proj.updated) }));
       }
 
@@ -590,7 +618,10 @@
 
       actions[0].addEventListener('click', () => openProjectModal(proj, actions[0]));
 
-      if (proj.liveUrl) {
+      if (!proj.githubUrl) actions.pop();
+      if (site) {
+        actions.unshift(siteLink(site, openSiteLabel(proj), 'pixel-btn pixel-btn-amber pixel-btn-sm'));
+      } else if (proj.liveUrl) {
         const isAnchor = proj.liveUrl.startsWith('#');
         const label = pick(proj, 'liveLabel') || t('btnOpen');
         actions.push(
@@ -611,7 +642,10 @@
             el('span', { className: 'card-cat', text: pick(proj, 'categoryLabel') }),
             el('div', { className: 'card-badges' }, badges)
           ]),
-          el('h3', { className: 'card-title', text: proj.title }),
+          el('h3', { className: 'card-title' }, [
+            site ? siteLink(site, proj.title, 'site-title') : proj.title
+          ]),
+          site ? siteLink(site, new URL(site).host + new URL(site).pathname.replace(/\/$/, ''), 'site-address') : null,
           el('p', { className: 'card-desc', text: pick(proj, 'summary') }),
           el(
             'div',
@@ -712,7 +746,8 @@
 
   function openProjectModal(proj, triggerEl) {
     state.lastFocusedElement = triggerEl || document.activeElement;
-    modalPath.textContent = `~/arilsonbc/${proj.repoName}`;
+    const site = siteUrl(proj.liveUrl);
+    modalPath.textContent = proj.githubUrl ? `~/arilsonbc/${proj.repoName}` : site;
 
     const actionBtns = [
       el('a', {
@@ -724,7 +759,10 @@
       })
     ];
 
-    if (proj.liveUrl) {
+    if (!proj.githubUrl) actionBtns.pop();
+    if (site) {
+      actionBtns.unshift(siteLink(site, openSiteLabel(proj), 'pixel-btn pixel-btn-amber'));
+    } else if (proj.liveUrl) {
       const isAnchor = proj.liveUrl.startsWith('#');
       const label = pick(proj, 'liveLabel') || t('btnOpen');
       actionBtns.push(
@@ -742,7 +780,7 @@
     modalBody.replaceChildren(...[
       el('div', { className: 'modal-meta-row' }, [
         el('span', { className: 'pixel-tag tag-cyan', text: pick(proj, 'categoryLabel') }),
-        el('span', { className: 'badge-pill', text: `${t('modalUpdated')}: ${formatDateLocale(proj.updated)}` }),
+        proj.updated && el('span', { className: 'badge-pill', text: `${t('modalUpdated')}: ${formatDateLocale(proj.updated)}` }),
         proj.releaseTag ? el('span', { className: 'badge-pill is-release', text: proj.releaseTag }) : null,
         proj.stars > 0 ? el('span', { className: 'badge-pill is-star', text: `★ ${proj.stars}` }) : null
       ]),
@@ -1213,6 +1251,8 @@
           const curated = new Map(data.projects.map(p => [p.repoName.toLowerCase(), p]));
           data.projects = Object.entries(stats.repos).map(([name, r]) => {
             const custom = curated.get(name.toLowerCase());
+            const pages = r.pages && name !== 'arilsonbc.github.io' ? 'https://arilsonbc.github.io/' + encodeURIComponent(name) + '/' : '';
+            const published = siteUrl(r.homepage) || pages;
             const base = {
               repoName: name, title: name, fork: r.fork,
               githubUrl: 'https://github.com/arilsonbc/' + encodeURIComponent(name),
@@ -1226,8 +1266,13 @@
               highlights: ['Publicado em ' + formatDateLocale(r.created), 'Repositório público de @arilsonbc'],
               highlightsEn: ['Published in ' + formatDateLocale(r.created), 'Public repository of @arilsonbc']
             };
-            return custom && !r.fork ? {...base, ...custom, repoName: name} : base;
+            const project = custom && custom !== pengu && !r.fork ? {...base, ...custom, repoName: name} : base;
+            if (published) project.liveUrl = published;
+            return project;
           });
+          const duplicate = data.projects.find(p => !p.fork && (p.repoName.toLowerCase() === 'pengugg' || siteUrl(p.liveUrl) === pengu.liveUrl));
+          if (duplicate) duplicate.liveUrl = pengu.liveUrl;
+          else data.projects.unshift(pengu);
           updateCounts();
         }
         data.projects.forEach((proj) => {

@@ -1,6 +1,6 @@
 {
   "catalogVersion": 1,
-  "generatedAt": "2026-12-26T02:57:41.081Z",
+  "generatedAt": "2026-12-26T03:03:46.019Z",
   "profile": {
     "publicRepos": 64,
     "originalRepos": 19,
@@ -9,6 +9,8 @@
   "repos": {
     "arilsonbc.github.io": {
       "fork": false,
+      "homepage": "",
+      "pages": true,
       "description": "Portfólio de Arilson • Estúdio Pixel",
       "language": "JavaScript",
       "topics": [],
@@ -19,6 +21,8 @@
     },
     "design-anti-slop": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "A Claude skill that stops AI-generated design from looking like AI-generated design.",
       "language": null,
       "topics": [],
@@ -29,6 +33,8 @@
     },
     "taste-skill": {
       "fork": true,
+      "homepage": "https://tasteskill.dev",
+      "pages": false,
       "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
       "language": null,
       "topics": [],
@@ -39,6 +45,8 @@
     },
     "skills11": {
       "fork": true,
+      "homepage": "https://aiforui.dev/skills",
+      "pages": false,
       "description": "Skills for Designers and Engineers.",
       "language": null,
       "topics": [],
@@ -49,6 +57,8 @@
     },
     "ui-ux-pro-max-skill": {
       "fork": true,
+      "homepage": "https://www.uupm.cc/",
+      "pages": false,
       "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
       "language": null,
       "topics": [],
@@ -59,6 +69,8 @@
     },
     "no-slop-ui": {
       "fork": true,
+      "homepage": "https://no-slop-ui.dev/",
+      "pages": false,
       "description": "Spot buried actions and hard-to-scan tables in AI-generated UI. A frontend design and review skill for Codex, Claude Code, OpenClaw and Cursor.",
       "language": null,
       "topics": [],
@@ -69,6 +81,8 @@
     },
     "no-slop-design": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "A design skill for coding agents: research, a real moodboard, design tokens and platform rules — so the output does not read as AI-generated.",
       "language": null,
       "topics": [],
@@ -79,6 +93,8 @@
     },
     "godot": {
       "fork": true,
+      "homepage": "https://godotengine.org",
+      "pages": false,
       "description": "Godot Engine – Multi-platform 2D and 3D game engine",
       "language": null,
       "topics": [],
@@ -89,6 +105,8 @@
     },
     "ai-game-devtools": {
       "fork": true,
+      "homepage": "https://yuan-manx.github.io/ai-game-devtools/",
+      "pages": false,
       "description": "Your AI Game Dev Hub. The ultimate resource hub for AI-powered game development tools. Discover cutting-edge LLMs, World Model, Agent, Code, Image, Texture, Shader, 3D Model, Animation, Video, Audio, Music, Singing Voice and Analytics. 🔥",
       "language": null,
       "topics": [],
@@ -99,6 +117,8 @@
     },
     "ldtk": {
       "fork": true,
+      "homepage": "https://ldtk.io",
+      "pages": false,
       "description": "Modern, lightweight and efficient 2D level editor",
       "language": null,
       "topics": [],
@@ -109,6 +129,8 @@
     },
     "tiled": {
       "fork": true,
+      "homepage": "https://www.mapeditor.org/",
+      "pages": false,
       "description": "Flexible level editor",
       "language": null,
       "topics": [],
@@ -119,6 +141,8 @@
     },
     "aseprite": {
       "fork": true,
+      "homepage": "https://www.aseprite.org",
+      "pages": false,
       "description": "Animated sprite editor & pixel art tool (Windows, macOS, Linux)",
       "language": null,
       "topics": [],
@@ -129,6 +153,8 @@
     },
     "token-widget": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Widget de desktop para Windows com o consumo de tokens do Claude Code, Codex e Gemini",
       "language": "JavaScript",
       "topics": [],
@@ -139,6 +165,8 @@
     },
     "Godot-Secure": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Godot Secure is a Simple Python Script That modify the Godot Source Code Automatically, to integrate Camellia-256 / AES-256 encryption with a unique security token system. This solution creates a cryptographically unique engine build that prevents generic decryption tools from accessing your game assets.",
       "language": null,
       "topics": [],
@@ -149,6 +177,8 @@
     },
     "gdmaim": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "GDMaim is a GDScript obfuscation plugin for the Godot Engine.",
       "language": null,
       "topics": [],
@@ -159,6 +189,8 @@
     },
     "VoiceStudio": {
       "fork": true,
+      "homepage": "https://voicestudio.sh",
+      "pages": false,
       "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
       "language": null,
       "topics": [],
@@ -169,6 +201,8 @@
     },
     "thumbnail-download": {
       "fork": false,
+      "homepage": "",
+      "pages": true,
       "description": "Baixe thumbnails de vídeos do YouTube a partir do link",
       "language": "JavaScript",
       "topics": [],
@@ -179,6 +213,8 @@
     },
     "twinkle-tray": {
       "fork": true,
+      "homepage": "https://twinkletray.com",
+      "pages": false,
       "description": "Easily manage the brightness of your monitors in Windows from the system tray",
       "language": null,
       "topics": [],
@@ -189,6 +225,8 @@
     },
     "heroui": {
       "fork": true,
+      "homepage": "https://heroui.com",
+      "pages": false,
       "description": "🚀 Beautiful, fast and modern React UI library. (Previously NextUI)",
       "language": null,
       "topics": [],
@@ -199,6 +237,8 @@
     },
     "ns-usbloader": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Awoo Installer and GoldLeaf uploader of the NSPs (and other files), RCM payload injector, application for split/merge files.",
       "language": null,
       "topics": [],
@@ -209,6 +249,8 @@
     },
     "RecompLauncher": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "PC recomps, all in one place. Find, install, update and play PC recomps from one launcher.",
       "language": null,
       "topics": [],
@@ -219,6 +261,8 @@
     },
     "2ship2harkinian": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "",
       "language": null,
       "topics": [],
@@ -229,6 +273,8 @@
     },
     "TOoT-R": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Native PC port of Ocarina of Time (Switch 2) by static recompilation, built from your own copy of the game",
       "language": null,
       "topics": [],
@@ -239,6 +285,8 @@
     },
     "ocarina-recomp": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Ocarina of Time running natively on Windows, no emulator. Built on your PC from your own copy. No game files included.",
       "language": null,
       "topics": [],
@@ -249,6 +297,8 @@
     },
     "NX2navi": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "",
       "language": null,
       "topics": [],
@@ -259,6 +309,8 @@
     },
     "Hookshot": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "A Native Recompilation Of The Legend Of Zelda: Ocarina Of Time Nintendo Switch 2 Remake",
       "language": null,
       "topics": [],
@@ -269,6 +321,8 @@
     },
     "huashu-design": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Huashu Design 3.0 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 84 种带样张的风格库 · 越用越懂你的外观账本与设计体检 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
       "language": null,
       "topics": [],
@@ -279,6 +333,8 @@
     },
     "hallmark": {
       "fork": true,
+      "homepage": "https://www.usehallmark.com/",
+      "pages": false,
       "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
       "language": null,
       "topics": [],
@@ -289,6 +345,8 @@
     },
     "open-design": {
       "fork": true,
+      "homepage": "https://open-design.ai",
+      "pages": false,
       "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
       "language": null,
       "topics": [],
@@ -299,6 +357,8 @@
     },
     "skillss": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Public repository for Agent Skills",
       "language": null,
       "topics": [],
@@ -309,6 +369,8 @@
     },
     "hyperframes": {
       "fork": true,
+      "homepage": "https://hyperframes.heygen.com",
+      "pages": false,
       "description": "Write HTML. Render video. Built for agents.",
       "language": null,
       "topics": [],
@@ -319,6 +381,8 @@
     },
     "yt-dlp": {
       "fork": true,
+      "homepage": "https://discord.gg/H5MNcFW63r",
+      "pages": false,
       "description": "A feature-rich command-line audio/video downloader",
       "language": null,
       "topics": [],
@@ -329,6 +393,8 @@
     },
     "ComfyUI": {
       "fork": true,
+      "homepage": "https://www.comfy.org/",
+      "pages": false,
       "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
       "language": null,
       "topics": [],
@@ -339,6 +405,8 @@
     },
     "impeccable": {
       "fork": true,
+      "homepage": "https://impeccable.style",
+      "pages": false,
       "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
       "language": null,
       "topics": [],
@@ -349,6 +417,8 @@
     },
     "three.js": {
       "fork": true,
+      "homepage": "https://threejs.org/",
+      "pages": false,
       "description": "JavaScript 3D Library.",
       "language": null,
       "topics": [],
@@ -359,6 +429,8 @@
     },
     "chrome-devtools-mcp": {
       "fork": true,
+      "homepage": "https://developer.chrome.com/docs/devtools/agents",
+      "pages": false,
       "description": "Chrome DevTools for coding agents",
       "language": null,
       "topics": [],
@@ -369,6 +441,8 @@
     },
     "mcp-for-blender": {
       "fork": true,
+      "homepage": "https://www.mcp-for-blender.com/",
+      "pages": false,
       "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
       "language": null,
       "topics": [],
@@ -379,6 +453,8 @@
     },
     "GSAP": {
       "fork": true,
+      "homepage": "https://gsap.com",
+      "pages": false,
       "description": "GSAP (GreenSock Animation Platform), a JavaScript animation library for the modern web",
       "language": null,
       "topics": [],
@@ -389,6 +465,8 @@
     },
     "faster-whisper": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Faster Whisper transcription with CTranslate2",
       "language": null,
       "topics": [],
@@ -399,6 +477,8 @@
     },
     "chatterbox": {
       "fork": true,
+      "homepage": "https://resemble-ai.github.io/chatterbox_demopage/",
+      "pages": false,
       "description": "SoTA open-source TTS",
       "language": null,
       "topics": [],
@@ -409,6 +489,8 @@
     },
     "blender": {
       "fork": true,
+      "homepage": "https://developer.blender.org/docs/handbook/contributing/using_git/#github-mirror",
+      "pages": false,
       "description": "Official mirror of Blender",
       "language": null,
       "topics": [],
@@ -419,6 +501,8 @@
     },
     "skills": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Agent Skills",
       "language": null,
       "topics": [],
@@ -429,6 +513,8 @@
     },
     "MacroL2": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Macro configurável de teclas para Windows, com atalho global e pausa ao trocar de janela.",
       "language": "PowerShell",
       "topics": [],
@@ -439,6 +525,8 @@
     },
     "AudioLivre": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Conversor portátil de vídeos para áudio em C# e Windows Forms, com FFmpeg e interface em português.",
       "language": "C#",
       "topics": [],
@@ -449,6 +537,8 @@
     },
     "cofre-expert": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Crackme educativo em C: cofre-expert. Engenharia reversa com Ghidra e x64dbg, Windows x64.",
       "language": "C",
       "topics": [],
@@ -459,6 +549,8 @@
     },
     "cofre-dificil": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Crackme educativo em C: cofre-dificil. Engenharia reversa com Ghidra e x64dbg, Windows x64.",
       "language": "C",
       "topics": [],
@@ -469,6 +561,8 @@
     },
     "cofre-medio": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Crackme educativo em C: cofre-medio. Engenharia reversa com Ghidra e x64dbg, Windows x64.",
       "language": "PowerShell",
       "topics": [],
@@ -479,6 +573,8 @@
     },
     "cofre-facil": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Crackme educativo em C para iniciantes em Ghidra e x64dbg. Windows x64.",
       "language": "PowerShell",
       "topics": [],
@@ -489,6 +585,8 @@
     },
     "cleanyourtv": {
       "fork": true,
+      "homepage": "https://cleanyour.tv",
+      "pages": false,
       "description": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
       "language": null,
       "topics": [],
@@ -499,6 +597,8 @@
     },
     "SpartanPort": {
       "fork": true,
+      "homepage": "https://spartanport.com/en",
+      "pages": false,
       "description": "SpartanPort: unofficial PC port of God of War III Remastered (PS4) for Windows and Linux (AppImage). Original x86-64 code runs directly on the CPU with a custom runtime; graphics use shadPS4's Vulkan video core. Launcher, in-game menu, controller icons and up to 240 FPS. Requires your own game dump. No game files included.",
       "language": null,
       "topics": [],
@@ -509,6 +609,8 @@
     },
     "HeavyShot": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Captura de tela e anotação para Windows. Aplicativo portátil, sem instalador.",
       "language": "C#",
       "topics": [],
@@ -519,6 +621,8 @@
     },
     "quiver-launcher": {
       "fork": true,
+      "homepage": "https://quiverlauncher.com",
+      "pages": false,
       "description": "A modern launcher for downloading, installing, and running apps from GitHub and GitLab releases. With a personal library, community catalog subscriptions, and flexible filtering.",
       "language": null,
       "topics": [],
@@ -529,6 +633,8 @@
     },
     "observatorio-serafina-correa": {
       "fork": false,
+      "homepage": "",
+      "pages": true,
       "description": "Painel cidadão de licitações, contratos, pagamentos e remunerações de Serafina Corrêa/RS, com integração aos dados oficiais.",
       "language": "TypeScript",
       "topics": [],
@@ -539,6 +645,8 @@
     },
     "LocalTransfer": {
       "fork": false,
+      "homepage": "https://local-transfer-virid.vercel.app",
+      "pages": false,
       "description": "Transferência de fotos e arquivos entre iPhone, Android e computador pelo navegador, sem instalar aplicativos.",
       "language": "TypeScript",
       "topics": [],
@@ -549,6 +657,8 @@
     },
     "ShadowOfTheColossus-PC": {
       "fork": true,
+      "homepage": "",
+      "pages": false,
       "description": "Native Windows port of Shadow of the Colossus (PS4, CUSA08809) - bring your own game dump. Port nativo para PC.",
       "language": null,
       "topics": [],
@@ -559,6 +669,8 @@
     },
     "fire-emblem-8-port": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Port nativo de Fire Emblem: The Sacred Stones para navegador em C/WebAssembly, sem emulador. Em desenvolvimento; ROM e builds ficam locais.",
       "language": "Assembly",
       "topics": [],
@@ -569,6 +681,8 @@
     },
     "screenink": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Windows screen annotation tool with a modern floating toolbar, magnifier and screenshot capture.",
       "language": "C#",
       "topics": [],
@@ -579,6 +693,8 @@
     },
     "photocraft": {
       "fork": true,
+      "homepage": "https://getartcraft.com/apps/photocraft",
+      "pages": false,
       "description": "An open-source, clean-room reimplementation of Adobe Photoshop in pure Rust",
       "language": null,
       "topics": [],
@@ -589,6 +705,8 @@
     },
     "divid-metro": {
       "fork": false,
+      "homepage": "",
+      "pages": true,
       "description": "Uma central de monitoramento profissional pra ver a graxa véia que o Ale vai fincar no CÚbank.",
       "language": "JavaScript",
       "topics": [],
@@ -599,6 +717,8 @@
     },
     "adesivos-moto": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "Ferramenta de personalização de adesivos para motos",
       "language": "TypeScript",
       "topics": [],
@@ -609,6 +729,8 @@
     },
     "Open-Generative-AI": {
       "fork": true,
+      "homepage": "https://dev.muapi.ai/open-generative-ai",
+      "pages": false,
       "description": "Open-source alternative to AI video platforms — Free AI image & video generation studio with 200+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
       "language": null,
       "topics": [],
@@ -619,6 +741,8 @@
     },
     "portfoliopain": {
       "fork": false,
+      "homepage": "",
+      "pages": false,
       "description": "",
       "language": null,
       "topics": [],
@@ -629,6 +753,8 @@
     },
     "pain": {
       "fork": false,
+      "homepage": "",
+      "pages": true,
       "description": "",
       "language": "HTML",
       "topics": [],
@@ -639,6 +765,8 @@
     },
     "ytv1": {
       "fork": false,
+      "homepage": "",
+      "pages": true,
       "description": "",
       "language": "JavaScript",
       "topics": [],

@@ -60,6 +60,8 @@ async function fetchJson(url) {
           : repo.stargazers_count || 0;
       reposOut[name] = {
         fork: repo.fork,
+        homepage: repo.homepage || '',
+        pages: repo.has_pages,
         description: repo.description || '',
         language: repo.language,
         topics: repo.topics || [],
