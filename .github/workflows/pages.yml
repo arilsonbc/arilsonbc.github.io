@@ -32,7 +32,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: arilsonbc
-        run: node scripts/update-stats.mjs
+        run: node scripts/update-stats.cjs
 
       - name: Preparar artefato estatico
         run: |
