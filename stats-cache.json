@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-24T16:50:00-03:00",
+  "profile": {
+    "publicRepos": 63,
+    "originalRepos": 18,
+    "forkRepos": 45
+  },
+  "repos": {
+    "token-widget": { "stars": 0, "updated": "2026-12-10", "releaseTag": null },
+    "LocalTransfer": { "stars": 1, "updated": "2026-11-30", "releaseTag": null },
+    "fire-emblem-8-port": { "stars": 1, "updated": "2026-10-26", "releaseTag": null },
+    "observatorio-serafina-correa": { "stars": 1, "updated": "2026-10-20", "releaseTag": null },
+    "screenink": { "stars": 2, "updated": "2026-10-13", "releaseTag": "v0.2.0" },
+    "HeavyShot": { "stars": 1, "updated": "2026-10-20", "releaseTag": "v0.3.0" },
+    "AudioLivre": { "stars": 0, "updated": "2026-10-22", "releaseTag": "v0.3.0" },
+    "cofre-expert": { "stars": 1, "updated": "2026-11-30", "releaseTag": "v1.0.0" },
+    "adesivos-moto": { "stars": 0, "updated": "2026-06-01", "releaseTag": null },
+    "MacroL2": { "stars": 0, "updated": "2026-10-26", "releaseTag": "v0.1.0" },
+    "thumbnail-download": { "stars": 0, "updated": "2026-12-01", "releaseTag": null }
+  }
+}

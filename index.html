@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>arilsonbc — Estúdio Pixel, Ferramentas Windows, Web &amp; Engenharia Reversa</title>
+  <meta name="description" content="Portfólio de Arilson (@arilsonbc): ferramentas desktop para Windows, aplicações Web, port nativo em C/WebAssembly e crackmes educativos em x64." />
+  <meta name="theme-color" content="#080c16" />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="arilsonbc — Estúdio Pixel &amp; Projetos GitHub" />
+  <meta property="og:description" content="Ferramentas portáteis em C#/.NET para Windows, apps Web em Next.js &amp; WebRTC, port nativo em C/WebAssembly e crackmes x64." />
+  <meta property="og:image" content="assets/studio-room.jpg" />
+  <meta property="og:image:width" content="1774" />
+  <meta property="og:image:height" content="887" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="arilsonbc — Estúdio Pixel &amp; Projetos GitHub" />
+  <meta name="twitter:description" content="Portfólio interativo ambientado em estúdio noturno em pixel art." />
+  <meta name="twitter:image" content="assets/studio-room.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b1020'/%3E%3Crect x='2' y='3' width='12' height='8' fill='%232dd4bf'/%3E%3Crect x='3' y='4' width='10' height='6' fill='%230f172a'/%3E%3Crect x='4' y='5' width='5' height='1' fill='%23f5a623'/%3E%3Crect x='4' y='7' width='7' height='1' fill='%2338bdf8'/%3E%3Crect x='6' y='11' width='4' height='2' fill='%23f5a623'/%3E%3Crect x='4' y='13' width='8' height='1' fill='%23f5a623'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ambient-on">
+  <!-- Chuva noturna sutil inspirada na janela do estúdio -->
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Luzes de cordão no topo da tela -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb b1"></span>
+    <span class="bulb b2"></span>
+    <span class="bulb b3"></span>
+    <span class="bulb b4"></span>
+    <span class="bulb b5"></span>
+    <span class="bulb b6"></span>
+    <span class="bulb b7"></span>
+    <span class="bulb b8"></span>
+    <span class="bulb b9"></span>
+    <span class="bulb b10"></span>
+    <span class="bulb b11"></span>
+    <span class="bulb b12"></span>
+  </div>
+
+  <!-- Barra superior de navegação -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand" id="brand-home" aria-label="Início arilsonbc">
+        <img
+          src="https://avatars.githubusercontent.com/u/70651515?v=4"
+          alt="Avatar de arilsonbc"
+          class="brand-avatar"
+          width="36"
+          height="36"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+        />
+        <span class="brand-avatar-fallback" aria-hidden="true">AB</span>
+        <div class="brand-meta">
+          <span class="brand-name">~/arilsonbc</span>
+          <span class="brand-status"><i class="status-dot"></i> <span data-i18n="statusOnline">online na madrugada</span></span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#estudio" data-i18n="navStudio">Estúdio</a>
+        <a href="#projetos" data-i18n="navProjects">Projetos</a>
+        <a href="#cofre" data-i18n="navCofre">Série Cofre</a>
+        <a href="#radar" data-i18n="navRadar">Radar</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="open-palette-top" class="pixel-btn pixel-btn-ghost hide-mobile" type="button" title="Abrir paleta de comandos (Ctrl+K)">
+          <span>⌘K</span>
+        </button>
+        <button id="toggle-lang" class="pixel-btn pixel-btn-ghost" type="button" aria-label="Alternar idioma PT/EN">
+          <span id="lang-label">PT</span>
+        </button>
+        <button id="toggle-ambient" class="pixel-btn pixel-btn-ghost" type="button" aria-pressed="true" title="Alternar chuva e luzes ambiente">
+          <span class="btn-icon" aria-hidden="true">☔</span>
+          <span class="btn-label hide-xs">Chuva: ON</span>
+        </button>
+        <a href="https://github.com/arilsonbc" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-amber">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero + Palco do Estúdio Pixel -->
+    <section id="estudio" class="hero-section">
+      <div class="container">
+        <div class="hero-header">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="pixel-tag tag-amber" data-i18n="heroEyebrow">PIXEL STUDIO • @ARILSONBC</span>
+              <span class="pixel-tag tag-cyan" id="gh-sync-badge">63 REPOS • DESDE 2020</span>
+            </div>
+            <h1 id="hero-title" data-i18n="heroTitle">Código sob chuva noturna, café quente e três monitores acesos.</h1>
+            <p class="hero-lead" id="hero-lead">
+              Desenvolvedor focado em construir ferramentas práticas e diretas ao ponto: utilitários portáteis em <strong>C# / .NET</strong> para Windows, aplicações Web em <strong>Next.js &amp; TypeScript</strong>, ports nativos em <strong>C / WebAssembly</strong> e desafios didáticos de <strong>engenharia reversa x64</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#projetos" class="pixel-btn pixel-btn-cyan">
+                <span data-i18n="ctaProjects">Explorar Projetos</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#cofre" class="pixel-btn pixel-btn-surface">
+                <span data-i18n="ctaCofre">Desafios Série Cofre</span>
+                <span aria-hidden="true">🔐</span>
+              </a>
+              <button id="open-palette-hero" class="pixel-btn pixel-btn-ghost" type="button">
+                <span aria-hidden="true">⌨</span>
+                <span data-i18n="ctaPalette">Comandos</span>
+                <kbd class="kbd-hint">Ctrl+K</kbd>
+              </button>
+              <div class="quick-metrics" aria-label="Resumo do perfil">
+                <span><strong id="metric-original">18</strong> <span data-i18n="metricOriginal">originais</span></span>
+                <span class="sep">•</span>
+                <span><strong id="metric-forks">45</strong> <span data-i18n="metricForks">forks/estudos</span></span>
+                <span class="sep">•</span>
+                <span><strong>PT-BR</strong> / <span data-i18n="metricLocale">Windows &amp; Web</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Moldura interativa com o vídeo em loop -->
+        <div class="studio-frame" id="studio-frame">
+          <div class="studio-frame-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-amber"></span>
+              <span class="dot dot-teal"></span>
+            </div>
+            <div class="studio-bar-title">
+              <span class="mono-dim">cena://</span>estacao-arilsonbc.mp4 <span class="badge-live" id="stage-live-badge" data-i18n="stageLiveBadge">LOOP AO VIVO</span>
+            </div>
+            <div class="studio-bar-controls">
+              <button id="toggle-sound" class="mini-toggle" type="button" aria-pressed="false" title="Ligar/desligar som procedural de chuva">
+                🔇 Som: OFF
+              </button>
+              <button id="toggle-video" class="mini-toggle is-active" type="button" aria-pressed="true">
+                Vídeo: ON
+              </button>
+              <button id="toggle-hotspots" class="mini-toggle is-active" type="button" aria-pressed="true">
+                Hotspots: ON
+              </button>
+              <button id="toggle-scanlines" class="mini-toggle" type="button" aria-pressed="false">
+                CRT: OFF
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-viewport" id="studio-viewport">
+            <video
+              id="studio-video"
+              class="studio-media"
+              src="quarto-loop.mp4"
+              poster="assets/studio-room.jpg"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Animação em pixel art de um estúdio noturno aconchegante com chuva na janela, três monitores com código, desenvolvedor tomando café, consoles retrô, dois gatos e três cachorros no tapete"
+            ></video>
+            <div class="crt-overlay" aria-hidden="true"></div>
+
+            <!-- Camada sutil de easter eggs (café + pets) -->
+            <div class="easter-layer" id="easter-layer" aria-label="Interações com café e pets do estúdio"></div>
+
+            <!-- Balão flutuante de fala dos easter eggs -->
+            <div class="easter-bubble" id="easter-bubble" hidden role="status" aria-live="polite"></div>
+
+            <!-- Pins interativos posicionados nos cantos da cena -->
+            <div class="hotspots-layer" id="hotspots-layer" aria-label="Pontos interativos do estúdio"></div>
+
+            <!-- Popover contextual do hotspot selecionado -->
+            <aside class="scene-popover" id="scene-popover" hidden aria-live="polite">
+              <button class="popover-close" id="popover-close" type="button" aria-label="Fechar painel da cena">×</button>
+              <span class="popover-badge" id="popover-badge">CENA</span>
+              <h2 class="popover-title" id="popover-title">Título</h2>
+              <p class="popover-desc" id="popover-desc"></p>
+              <div class="popover-projects" id="popover-projects"></div>
+              <div class="popover-actions">
+                <button class="pixel-btn pixel-btn-amber pixel-btn-sm" id="popover-filter-btn" type="button">
+                  Filtrar projetos desta área →
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <div class="studio-footer-strip">
+            <div class="studio-hint" id="studio-hint">
+              <span class="pulse-amber">●</span>
+              <span data-i18n="stageHintDefault">Clique nos pontos brilhantes ou interaja com o café e os pets da cena para explorar o estúdio.</span>
+            </div>
+
+            <div class="studio-footer-right">
+              <label class="sound-mixer" id="sound-mixer" title="Volume do som de chuva">
+                <span class="mixer-icon" aria-hidden="true">🌧</span>
+                <input id="sound-volume" type="range" min="0" max="100" value="38" aria-label="Volume do som de chuva" />
+              </label>
+
+              <div class="studio-legend">
+                <span class="legend-item"><i class="lg-dot lg-amber"></i> <span data-i18n="stageLegendDesktop">Desktop &amp; Estúdio</span></span>
+                <span class="legend-item"><i class="lg-dot lg-cyan"></i> <span data-i18n="stageLegendWeb">Web &amp; Wasm</span></span>
+                <span class="legend-item"><i class="lg-dot lg-rose"></i> <span data-i18n="stageLegendReverse">Hardware &amp; Reversa</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Principal de Projetos -->
+    <section id="projetos" class="projects-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pixel-tag tag-cyan" data-i18n="projectsEyebrow">REPOSITÓRIOS SELECIONADOS</span>
+            <h2 data-i18n="projectsTitle">Projetos Construídos</h2>
+            <p class="section-sub">
+              <span data-i18n="projectsSubPre">Ferramentas reais mantidas em </span>
+              <a href="https://github.com/arilsonbc?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/arilsonbc</a>
+              <span data-i18n="projectsSubPost"> — clique em qualquer card para inspecionar stack, blueprint técnico e links de download/demo.</span>
+            </p>
+          </div>
+
+          <div class="search-box">
+            <label for="project-search" class="sr-only">Buscar projeto por nome ou tecnologia</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Buscar projeto, C#, Next.js, C, WebRTC..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Filtros por categoria -->
+        <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
+          <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true" type="button">
+            <span data-i18n="filterAll">Todos</span> <span class="tab-count" data-count="all">11</span>
+          </button>
+          <button class="filter-tab" data-filter="desktop" role="tab" aria-selected="false" type="button">
+            <span data-i18n="filterDesktop">Desktop &amp; Windows</span> <span class="tab-count" data-count="desktop">5</span>
+          </button>
+          <button class="filter-tab" data-filter="web" role="tab" aria-selected="false" type="button">
+            <span data-i18n="filterWeb">Web &amp; Dados Públicos</span> <span class="tab-count" data-count="web">4</span>
+          </button>
+          <button class="filter-tab" data-filter="lowlevel" role="tab" aria-selected="false" type="button">
+            <span data-i18n="filterLowlevel">Low-Level, Retro &amp; Reversa</span> <span class="tab-count" data-count="lowlevel">2</span>
+          </button>
+        </div>
+
+        <!-- Grid de Cards -->
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="empty-state" id="projects-empty" hidden>
+          <p data-i18n="emptyText">Nenhum projeto encontrado com esse filtro. Tente limpar a busca ou trocar a categoria.</p>
+          <button id="reset-filters" class="pixel-btn pixel-btn-amber" type="button" data-i18n="emptyReset">Mostrar todos os projetos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Especial: Série Cofre (Engenharia Reversa) -->
+    <section id="cofre" class="vault-section">
+      <div class="container">
+        <div class="vault-shell">
+          <div class="vault-intro">
+            <span class="pixel-tag tag-rose" data-i18n="cofreEyebrow">ENGENHARIA REVERSA • WINDOWS X64</span>
+            <h2 data-i18n="cofreTitle">Série Cofre — Crackmes Educativos em C</h2>
+            <p id="cofre-lead">
+              Quatro desafios progressivos licenciados sob MIT para estudar análise estática no <strong>Ghidra</strong> e depuração em tempo real no <strong>x64dbg</strong> — indo da primeira comparação em assembly até uma máquina virtual de bytecode própria.
+            </p>
+
+            <div class="vault-levels" role="tablist" aria-label="Níveis da Série Cofre"></div>
+          </div>
+
+          <div class="vault-terminal" id="vault-terminal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Radar Open Source -->
+    <section id="radar" class="radar-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pixel-tag tag-moss" data-i18n="radarEyebrow">PRATELEIRA &amp; REFERÊNCIAS</span>
+            <h2 data-i18n="radarTitle">Radar Open Source do Estúdio</h2>
+            <p class="section-sub" data-i18n="radarSub">
+              Além dos repositórios autorais, o perfil acompanha e contribui com ecossistemas que dialogam direto com a cena do estúdio: engines pixel/2D, recompilação nativa de clássicos e ferramentas locais de IA.
+            </p>
+          </div>
+        </div>
+
+        <div class="radar-grid" id="radar-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">~/arilsonbc</span>
+        <p class="footer-note" data-i18n="footerNote">
+          Portfólio ambientado no estúdio noturno em pixel art — dados e links baseados nos repositórios públicos do GitHub.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/arilsonbc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://local-transfer-virid.vercel.app" target="_blank" rel="noopener noreferrer">LocalTransfer</a>
+        <a href="https://arilsonbc.github.io/observatorio-serafina-correa/" target="_blank" rel="noopener noreferrer">Observatório Serafina</a>
+        <a href="#topo" data-i18n="footerTop">Topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes do Projeto -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-bar">
+        <span class="modal-path" id="modal-path">~/projetos/repo</span>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Paleta de Comandos (Ctrl+K) -->
+  <div class="modal-backdrop palette-backdrop" id="cmd-palette" hidden role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+    <div class="palette-card">
+      <div class="palette-input-row">
+        <span class="palette-prompt" aria-hidden="true">&gt;_</span>
+        <input
+          id="cmd-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Digite um comando, projeto ou stack (ex: localtransfer, cofre 4, som, en)..."
+          aria-label="Pesquisar comandos e projetos"
+        />
+        <kbd class="kbd-hint">ESC</kbd>
+      </div>
+      <div class="palette-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
