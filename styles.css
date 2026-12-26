@@ -1804,3 +1804,6 @@ h1, h2, h3 {
     display: none;
   }
 }
+
+.project-card, .modal-body, #modal-title, .modal-path { overflow-wrap: anywhere; min-width: 0; }
+.stack-chip { max-width: 100%; white-space: normal; }

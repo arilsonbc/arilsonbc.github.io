@@ -4,7 +4,7 @@ const path = require('path');
 const user = process.env.GITHUB_USER || 'arilsonbc';
 const token = process.env.GITHUB_TOKEN || '';
 
-const trackedRepos = [
+const releaseRepos = [
   'token-widget',
   'LocalTransfer',
   'fire-emblem-8-port',
@@ -32,21 +32,20 @@ async function fetchJson(url) {
 
 (async () => {
   try {
-    const [profile, allRepos] = await Promise.all([
-      fetchJson(`https://api.github.com/users/${user}`),
-      fetchJson(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`)
-    ]);
-
-    const originalRepos = allRepos.filter((r) => !r.fork).length;
-    const forkRepos = allRepos.filter((r) => r.fork).length;
-    const repoMap = new Map(allRepos.map((r) => [r.name, r]));
-
-    const reposOut = {};
-    for (const name of trackedRepos) {
-      const repo = repoMap.get(name);
-      if (!repo) continue;
+    const allRepos = [];
+    for (let page = 1; ; page++) {
+      const batch = await fetchJson(`https://api.github.com/users/${user}/repos?type=owner&sort=created&per_page=100&page=${page}`);
+      allRepos.push(...batch.filter(r => !r.private && r.owner.login.toLowerCase() === user.toLowerCase()));
+      if (batch.length < 100) break;
+    }
+    const repoMap = new Map(allRepos.map(r => [r.name, r]));
+    if (!repoMap.size) throw new Error('Catálogo vazio');
+    const forkRepos = [...repoMap.values()].filter(r => r.fork).length;
+    const originalRepos = repoMap.size - forkRepos;
+    const reposOut = Object.create(null);
+    for (const [name, repo] of repoMap) {
       let releaseTag = null;
-      try {
+      if (releaseRepos.includes(name)) try {
         const rel = await fetchJson(`https://api.github.com/repos/${user}/${name}/releases/latest`);
         if (rel && rel.tag_name) releaseTag = rel.tag_name;
       } catch {
@@ -60,6 +59,11 @@ async function fetchJson(url) {
             )
           : repo.stargazers_count || 0;
       reposOut[name] = {
+        fork: repo.fork,
+        description: repo.description || '',
+        language: repo.language,
+        topics: repo.topics || [],
+        created: repo.created_at.slice(0, 10),
         stars,
         updated: (repo.pushed_at || '').slice(0, 10),
         releaseTag
@@ -67,9 +71,10 @@ async function fetchJson(url) {
     }
 
     const payload = {
+      catalogVersion: 1,
       generatedAt: new Date().toISOString(),
       profile: {
-        publicRepos: profile.public_repos,
+        publicRepos: repoMap.size,
         originalRepos,
         forkRepos
       },
@@ -80,6 +85,7 @@ async function fetchJson(url) {
     fs.writeFileSync(target, JSON.stringify(payload, null, 2) + '\n', 'utf8');
     console.log(`Updated ${target} (${Object.keys(reposOut).length} tracked repos)`);
   } catch (err) {
-    console.warn(`Sync skipped, keeping existing stats-cache.json: ${err.message}`);
+    console.error(err.message);
+    process.exitCode = 1;
   }
 })();

@@ -538,7 +538,7 @@
 
     const query = state.search.trim().toLowerCase();
     const filtered = data.projects.filter((proj) => {
-      const catOk = state.filter === 'all' || proj.category === state.filter;
+      const catOk = state.filter === 'all' || (state.filter === 'original' && !proj.fork) || proj.category === state.filter;
       if (!catOk) return false;
       if (!query) return true;
       const hay = [
@@ -635,9 +635,11 @@
     renderProjects();
   }
 
-  function initFilters() {
+  function updateCounts() {
     const counts = {
       all: data.projects.length,
+      original: data.projects.filter(p => !p.fork).length,
+      fork: data.projects.filter(p => p.fork).length,
       desktop: data.projects.filter((p) => p.category === 'desktop').length,
       web: data.projects.filter((p) => p.category === 'web').length,
       lowlevel: data.projects.filter((p) => p.category === 'lowlevel').length
@@ -647,6 +649,10 @@
       if (badge) badge.textContent = String(count);
     });
 
+  }
+
+  function initFilters() {
+    updateCounts();
     document.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => setCategoryFilter(tab.dataset.filter));
     });
@@ -732,7 +738,7 @@
 
     const highlights = pick(proj, 'highlights') || proj.highlights;
 
-    modalBody.replaceChildren(
+    modalBody.replaceChildren(...[
       el('div', { className: 'modal-meta-row' }, [
         el('span', { className: 'pixel-tag tag-cyan', text: pick(proj, 'categoryLabel') }),
         el('span', { className: 'badge-pill', text: `${t('modalUpdated')}: ${formatDateLocale(proj.updated)}` }),
@@ -754,7 +760,7 @@
       ),
       buildLangMeter(proj.languages),
       el('div', { className: 'modal-actions' }, actionBtns)
-    );
+    ].filter(Boolean));
 
     modalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1202,6 +1208,27 @@
         }
       }
       if (stats.repos && typeof stats.repos === 'object') {
+        if (stats.catalogVersion === 1) {
+          const curated = new Map(data.projects.map(p => [p.repoName.toLowerCase(), p]));
+          data.projects = Object.entries(stats.repos).map(([name, r]) => {
+            const custom = curated.get(name.toLowerCase());
+            const base = {
+              repoName: name, title: name, fork: r.fork,
+              githubUrl: 'https://github.com/arilsonbc/' + encodeURIComponent(name),
+              category: r.fork ? 'fork' : 'other',
+              categoryLabel: r.fork ? 'Fork' : 'Original',
+              categoryLabelEn: r.fork ? 'Fork' : 'Original',
+              summary: r.description || 'Veja os arquivos do projeto no GitHub.',
+              summaryEn: r.description || 'Browse the project files on GitHub.',
+              stack: [r.language, ...r.topics.slice(0, 3)].filter(Boolean),
+              languages: {},
+              highlights: ['Publicado em ' + formatDateLocale(r.created), 'Repositório público de @arilsonbc'],
+              highlightsEn: ['Published in ' + formatDateLocale(r.created), 'Public repository of @arilsonbc']
+            };
+            return custom && !r.fork ? {...base, ...custom, repoName: name} : base;
+          });
+          updateCounts();
+        }
         data.projects.forEach((proj) => {
           const remote = stats.repos[proj.repoName];
           if (!remote) return;

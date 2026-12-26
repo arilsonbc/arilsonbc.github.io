@@ -1,21 +1,651 @@
 {
-  "generatedAt": "2026-12-24T16:50:00-03:00",
+  "catalogVersion": 1,
+  "generatedAt": "2026-12-26T02:57:41.081Z",
   "profile": {
-    "publicRepos": 63,
-    "originalRepos": 18,
+    "publicRepos": 64,
+    "originalRepos": 19,
     "forkRepos": 45
   },
   "repos": {
-    "token-widget": { "stars": 0, "updated": "2026-12-10", "releaseTag": null },
-    "LocalTransfer": { "stars": 1, "updated": "2026-11-30", "releaseTag": null },
-    "fire-emblem-8-port": { "stars": 1, "updated": "2026-10-26", "releaseTag": null },
-    "observatorio-serafina-correa": { "stars": 1, "updated": "2026-10-20", "releaseTag": null },
-    "screenink": { "stars": 2, "updated": "2026-10-13", "releaseTag": "v0.2.0" },
-    "HeavyShot": { "stars": 1, "updated": "2026-10-20", "releaseTag": "v0.3.0" },
-    "AudioLivre": { "stars": 0, "updated": "2026-10-22", "releaseTag": "v0.3.0" },
-    "cofre-expert": { "stars": 1, "updated": "2026-11-30", "releaseTag": "v1.0.0" },
-    "adesivos-moto": { "stars": 0, "updated": "2026-06-01", "releaseTag": null },
-    "MacroL2": { "stars": 0, "updated": "2026-10-26", "releaseTag": "v0.1.0" },
-    "thumbnail-download": { "stars": 0, "updated": "2026-12-01", "releaseTag": null }
+    "arilsonbc.github.io": {
+      "fork": false,
+      "description": "Portfólio de Arilson • Estúdio Pixel",
+      "language": "JavaScript",
+      "topics": [],
+      "created": "2026-12-26",
+      "stars": 0,
+      "updated": "2026-12-26",
+      "releaseTag": null
+    },
+    "design-anti-slop": {
+      "fork": true,
+      "description": "A Claude skill that stops AI-generated design from looking like AI-generated design.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-24",
+      "stars": 0,
+      "updated": "2026-05-10",
+      "releaseTag": null
+    },
+    "taste-skill": {
+      "fork": true,
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-24",
+      "stars": 0,
+      "updated": "2026-12-24",
+      "releaseTag": null
+    },
+    "skills11": {
+      "fork": true,
+      "description": "Skills for Designers and Engineers.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-24",
+      "stars": 0,
+      "updated": "2026-12-17",
+      "releaseTag": null
+    },
+    "ui-ux-pro-max-skill": {
+      "fork": true,
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-24",
+      "stars": 0,
+      "updated": "2026-12-23",
+      "releaseTag": null
+    },
+    "no-slop-ui": {
+      "fork": true,
+      "description": "Spot buried actions and hard-to-scan tables in AI-generated UI. A frontend design and review skill for Codex, Claude Code, OpenClaw and Cursor.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-24",
+      "stars": 0,
+      "updated": "2026-12-16",
+      "releaseTag": null
+    },
+    "no-slop-design": {
+      "fork": true,
+      "description": "A design skill for coding agents: research, a real moodboard, design tokens and platform rules — so the output does not read as AI-generated.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-24",
+      "stars": 0,
+      "updated": "2026-09-25",
+      "releaseTag": null
+    },
+    "godot": {
+      "fork": true,
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-18",
+      "stars": 0,
+      "updated": "2026-12-18",
+      "releaseTag": null
+    },
+    "ai-game-devtools": {
+      "fork": true,
+      "description": "Your AI Game Dev Hub. The ultimate resource hub for AI-powered game development tools. Discover cutting-edge LLMs, World Model, Agent, Code, Image, Texture, Shader, 3D Model, Animation, Video, Audio, Music, Singing Voice and Analytics. 🔥",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-18",
+      "stars": 0,
+      "updated": "2026-12-16",
+      "releaseTag": null
+    },
+    "ldtk": {
+      "fork": true,
+      "description": "Modern, lightweight and efficient 2D level editor",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-18",
+      "stars": 0,
+      "updated": "2026-11-24",
+      "releaseTag": null
+    },
+    "tiled": {
+      "fork": true,
+      "description": "Flexible level editor",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-18",
+      "stars": 0,
+      "updated": "2026-12-17",
+      "releaseTag": null
+    },
+    "aseprite": {
+      "fork": true,
+      "description": "Animated sprite editor & pixel art tool (Windows, macOS, Linux)",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-11",
+      "stars": 0,
+      "updated": "2026-12-10",
+      "releaseTag": null
+    },
+    "token-widget": {
+      "fork": false,
+      "description": "Widget de desktop para Windows com o consumo de tokens do Claude Code, Codex e Gemini",
+      "language": "JavaScript",
+      "topics": [],
+      "created": "2026-12-10",
+      "stars": 0,
+      "updated": "2026-12-10",
+      "releaseTag": null
+    },
+    "Godot-Secure": {
+      "fork": true,
+      "description": "Godot Secure is a Simple Python Script That modify the Godot Source Code Automatically, to integrate Camellia-256 / AES-256 encryption with a unique security token system. This solution creates a cryptographically unique engine build that prevents generic decryption tools from accessing your game assets.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-05",
+      "stars": 0,
+      "updated": "2026-09-06",
+      "releaseTag": null
+    },
+    "gdmaim": {
+      "fork": true,
+      "description": "GDMaim is a GDScript obfuscation plugin for the Godot Engine.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-05",
+      "stars": 0,
+      "updated": "2026-11-28",
+      "releaseTag": null
+    },
+    "VoiceStudio": {
+      "fork": true,
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "language": null,
+      "topics": [],
+      "created": "2026-12-04",
+      "stars": 0,
+      "updated": "2026-12-04",
+      "releaseTag": null
+    },
+    "thumbnail-download": {
+      "fork": false,
+      "description": "Baixe thumbnails de vídeos do YouTube a partir do link",
+      "language": "JavaScript",
+      "topics": [],
+      "created": "2026-12-01",
+      "stars": 0,
+      "updated": "2026-12-01",
+      "releaseTag": null
+    },
+    "twinkle-tray": {
+      "fork": true,
+      "description": "Easily manage the brightness of your monitors in Windows from the system tray",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-23",
+      "stars": 0,
+      "updated": "2026-11-23",
+      "releaseTag": null
+    },
+    "heroui": {
+      "fork": true,
+      "description": "🚀 Beautiful, fast and modern React UI library. (Previously NextUI)",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-19",
+      "stars": 0,
+      "updated": "2026-11-18",
+      "releaseTag": null
+    },
+    "ns-usbloader": {
+      "fork": true,
+      "description": "Awoo Installer and GoldLeaf uploader of the NSPs (and other files), RCM payload injector, application for split/merge files.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-18",
+      "stars": 0,
+      "updated": "2026-11-10",
+      "releaseTag": null
+    },
+    "RecompLauncher": {
+      "fork": true,
+      "description": "PC recomps, all in one place. Find, install, update and play PC recomps from one launcher.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-15",
+      "stars": 0,
+      "updated": "2026-11-15",
+      "releaseTag": null
+    },
+    "2ship2harkinian": {
+      "fork": true,
+      "description": "",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-15",
+      "stars": 0,
+      "updated": "2026-11-03",
+      "releaseTag": null
+    },
+    "TOoT-R": {
+      "fork": true,
+      "description": "Native PC port of Ocarina of Time (Switch 2) by static recompilation, built from your own copy of the game",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-12",
+      "stars": 0,
+      "updated": "2026-11-10",
+      "releaseTag": null
+    },
+    "ocarina-recomp": {
+      "fork": true,
+      "description": "Ocarina of Time running natively on Windows, no emulator. Built on your PC from your own copy. No game files included.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-12",
+      "stars": 0,
+      "updated": "2026-11-11",
+      "releaseTag": null
+    },
+    "NX2navi": {
+      "fork": true,
+      "description": "",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-12",
+      "stars": 0,
+      "updated": "2026-11-12",
+      "releaseTag": null
+    },
+    "Hookshot": {
+      "fork": true,
+      "description": "A Native Recompilation Of The Legend Of Zelda: Ocarina Of Time Nintendo Switch 2 Remake",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-12",
+      "stars": 0,
+      "updated": "2026-11-12",
+      "releaseTag": null
+    },
+    "huashu-design": {
+      "fork": true,
+      "description": "Huashu Design 3.0 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 84 种带样张的风格库 · 越用越懂你的外观账本与设计体检 · HTML-native design skill for Claude Code, Codex, Cursor & any agent",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-11",
+      "stars": 0,
+      "updated": "2026-11-10",
+      "releaseTag": null
+    },
+    "hallmark": {
+      "fork": true,
+      "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-11",
+      "stars": 0,
+      "updated": "2026-11-11",
+      "releaseTag": null
+    },
+    "open-design": {
+      "fork": true,
+      "description": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-11",
+      "stars": 0,
+      "updated": "2026-11-11",
+      "releaseTag": null
+    },
+    "skillss": {
+      "fork": true,
+      "description": "Public repository for Agent Skills",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-11",
+      "stars": 0,
+      "updated": "2026-11-06",
+      "releaseTag": null
+    },
+    "hyperframes": {
+      "fork": true,
+      "description": "Write HTML. Render video. Built for agents.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-04",
+      "stars": 0,
+      "updated": "2026-11-04",
+      "releaseTag": null
+    },
+    "yt-dlp": {
+      "fork": true,
+      "description": "A feature-rich command-line audio/video downloader",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-04",
+      "stars": 0,
+      "updated": "2026-11-04",
+      "releaseTag": null
+    },
+    "ComfyUI": {
+      "fork": true,
+      "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-04",
+      "stars": 0,
+      "updated": "2026-11-04",
+      "releaseTag": null
+    },
+    "impeccable": {
+      "fork": true,
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-04",
+      "stars": 0,
+      "updated": "2026-11-04",
+      "releaseTag": null
+    },
+    "three.js": {
+      "fork": true,
+      "description": "JavaScript 3D Library.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-04",
+      "stars": 0,
+      "updated": "2026-11-04",
+      "releaseTag": null
+    },
+    "chrome-devtools-mcp": {
+      "fork": true,
+      "description": "Chrome DevTools for coding agents",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-11-03",
+      "releaseTag": null
+    },
+    "mcp-for-blender": {
+      "fork": true,
+      "description": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-10-29",
+      "releaseTag": null
+    },
+    "GSAP": {
+      "fork": true,
+      "description": "GSAP (GreenSock Animation Platform), a JavaScript animation library for the modern web",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-04-13",
+      "releaseTag": null
+    },
+    "faster-whisper": {
+      "fork": true,
+      "description": "Faster Whisper transcription with CTranslate2",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-11-02",
+      "releaseTag": null
+    },
+    "chatterbox": {
+      "fork": true,
+      "description": "SoTA open-source TTS",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-07-21",
+      "releaseTag": null
+    },
+    "blender": {
+      "fork": true,
+      "description": "Official mirror of Blender",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-11-03",
+      "releaseTag": null
+    },
+    "skills": {
+      "fork": true,
+      "description": "Agent Skills",
+      "language": null,
+      "topics": [],
+      "created": "2026-11-03",
+      "stars": 0,
+      "updated": "2026-11-02",
+      "releaseTag": null
+    },
+    "MacroL2": {
+      "fork": false,
+      "description": "Macro configurável de teclas para Windows, com atalho global e pausa ao trocar de janela.",
+      "language": "PowerShell",
+      "topics": [],
+      "created": "2026-10-26",
+      "stars": 0,
+      "updated": "2026-10-26",
+      "releaseTag": "v0.1.0"
+    },
+    "AudioLivre": {
+      "fork": false,
+      "description": "Conversor portátil de vídeos para áudio em C# e Windows Forms, com FFmpeg e interface em português.",
+      "language": "C#",
+      "topics": [],
+      "created": "2026-10-22",
+      "stars": 0,
+      "updated": "2026-10-22",
+      "releaseTag": "v0.3.0"
+    },
+    "cofre-expert": {
+      "fork": false,
+      "description": "Crackme educativo em C: cofre-expert. Engenharia reversa com Ghidra e x64dbg, Windows x64.",
+      "language": "C",
+      "topics": [],
+      "created": "2026-10-22",
+      "stars": 1,
+      "updated": "2026-11-30",
+      "releaseTag": "v1.0.0"
+    },
+    "cofre-dificil": {
+      "fork": false,
+      "description": "Crackme educativo em C: cofre-dificil. Engenharia reversa com Ghidra e x64dbg, Windows x64.",
+      "language": "C",
+      "topics": [],
+      "created": "2026-10-22",
+      "stars": 0,
+      "updated": "2026-10-22",
+      "releaseTag": null
+    },
+    "cofre-medio": {
+      "fork": false,
+      "description": "Crackme educativo em C: cofre-medio. Engenharia reversa com Ghidra e x64dbg, Windows x64.",
+      "language": "PowerShell",
+      "topics": [],
+      "created": "2026-10-22",
+      "stars": 0,
+      "updated": "2026-10-22",
+      "releaseTag": null
+    },
+    "cofre-facil": {
+      "fork": false,
+      "description": "Crackme educativo em C para iniciantes em Ghidra e x64dbg. Windows x64.",
+      "language": "PowerShell",
+      "topics": [],
+      "created": "2026-10-22",
+      "stars": 1,
+      "updated": "2026-10-22",
+      "releaseTag": null
+    },
+    "cleanyourtv": {
+      "fork": true,
+      "description": "Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home.",
+      "language": null,
+      "topics": [],
+      "created": "2026-10-21",
+      "stars": 1,
+      "updated": "2026-10-21",
+      "releaseTag": null
+    },
+    "SpartanPort": {
+      "fork": true,
+      "description": "SpartanPort: unofficial PC port of God of War III Remastered (PS4) for Windows and Linux (AppImage). Original x86-64 code runs directly on the CPU with a custom runtime; graphics use shadPS4's Vulkan video core. Launcher, in-game menu, controller icons and up to 240 FPS. Requires your own game dump. No game files included.",
+      "language": null,
+      "topics": [],
+      "created": "2026-10-20",
+      "stars": 1,
+      "updated": "2026-10-20",
+      "releaseTag": null
+    },
+    "HeavyShot": {
+      "fork": false,
+      "description": "Captura de tela e anotação para Windows. Aplicativo portátil, sem instalador.",
+      "language": "C#",
+      "topics": [],
+      "created": "2026-10-20",
+      "stars": 1,
+      "updated": "2026-10-20",
+      "releaseTag": "v0.3.0"
+    },
+    "quiver-launcher": {
+      "fork": true,
+      "description": "A modern launcher for downloading, installing, and running apps from GitHub and GitLab releases. With a personal library, community catalog subscriptions, and flexible filtering.",
+      "language": null,
+      "topics": [],
+      "created": "2026-10-19",
+      "stars": 1,
+      "updated": "2026-10-15",
+      "releaseTag": null
+    },
+    "observatorio-serafina-correa": {
+      "fork": false,
+      "description": "Painel cidadão de licitações, contratos, pagamentos e remunerações de Serafina Corrêa/RS, com integração aos dados oficiais.",
+      "language": "TypeScript",
+      "topics": [],
+      "created": "2026-10-18",
+      "stars": 1,
+      "updated": "2026-10-20",
+      "releaseTag": null
+    },
+    "LocalTransfer": {
+      "fork": false,
+      "description": "Transferência de fotos e arquivos entre iPhone, Android e computador pelo navegador, sem instalar aplicativos.",
+      "language": "TypeScript",
+      "topics": [],
+      "created": "2026-10-17",
+      "stars": 1,
+      "updated": "2026-11-30",
+      "releaseTag": null
+    },
+    "ShadowOfTheColossus-PC": {
+      "fork": true,
+      "description": "Native Windows port of Shadow of the Colossus (PS4, CUSA08809) - bring your own game dump. Port nativo para PC.",
+      "language": null,
+      "topics": [],
+      "created": "2026-10-15",
+      "stars": 0,
+      "updated": "2026-10-14",
+      "releaseTag": null
+    },
+    "fire-emblem-8-port": {
+      "fork": false,
+      "description": "Port nativo de Fire Emblem: The Sacred Stones para navegador em C/WebAssembly, sem emulador. Em desenvolvimento; ROM e builds ficam locais.",
+      "language": "Assembly",
+      "topics": [],
+      "created": "2026-10-14",
+      "stars": 1,
+      "updated": "2026-10-26",
+      "releaseTag": null
+    },
+    "screenink": {
+      "fork": false,
+      "description": "Windows screen annotation tool with a modern floating toolbar, magnifier and screenshot capture.",
+      "language": "C#",
+      "topics": [],
+      "created": "2026-10-13",
+      "stars": 2,
+      "updated": "2026-10-13",
+      "releaseTag": "v0.2.0"
+    },
+    "photocraft": {
+      "fork": true,
+      "description": "An open-source, clean-room reimplementation of Adobe Photoshop in pure Rust",
+      "language": null,
+      "topics": [],
+      "created": "2026-10-10",
+      "stars": 0,
+      "updated": "2026-10-10",
+      "releaseTag": null
+    },
+    "divid-metro": {
+      "fork": false,
+      "description": "Uma central de monitoramento profissional pra ver a graxa véia que o Ale vai fincar no CÚbank.",
+      "language": "JavaScript",
+      "topics": [],
+      "created": "2026-06-04",
+      "stars": 0,
+      "updated": "2026-06-05",
+      "releaseTag": null
+    },
+    "adesivos-moto": {
+      "fork": false,
+      "description": "Ferramenta de personalização de adesivos para motos",
+      "language": "TypeScript",
+      "topics": [],
+      "created": "2026-06-01",
+      "stars": 0,
+      "updated": "2026-06-01",
+      "releaseTag": null
+    },
+    "Open-Generative-AI": {
+      "fork": true,
+      "description": "Open-source alternative to AI video platforms — Free AI image & video generation studio with 200+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT licensed.",
+      "language": null,
+      "topics": [],
+      "created": "2026-05-14",
+      "stars": 0,
+      "updated": "2026-05-12",
+      "releaseTag": null
+    },
+    "portfoliopain": {
+      "fork": false,
+      "description": "",
+      "language": null,
+      "topics": [],
+      "created": "2026-02-28",
+      "stars": 0,
+      "updated": "2026-02-28",
+      "releaseTag": null
+    },
+    "pain": {
+      "fork": false,
+      "description": "",
+      "language": "HTML",
+      "topics": [],
+      "created": "2026-02-28",
+      "stars": 1,
+      "updated": "2026-05-17",
+      "releaseTag": null
+    },
+    "ytv1": {
+      "fork": false,
+      "description": "",
+      "language": "JavaScript",
+      "topics": [],
+      "created": "2026-02-21",
+      "stars": 0,
+      "updated": "2026-02-21",
+      "releaseTag": null
+    }
   }
 }
