@@ -246,10 +246,7 @@
 
         <!-- Filtros por categoria -->
         <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
-          <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true" type="button">
-            <span data-i18n="filterAll">Todos</span> <span class="tab-count" data-count="all">11</span>
-          </button>
-          <button class="filter-tab" data-filter="original" role="tab" aria-selected="false" type="button">
+          <button class="filter-tab is-active" data-filter="original" role="tab" aria-selected="true" type="button">
             <span data-i18n="filterOriginal">Originais</span> <span class="tab-count" data-count="original"></span>
           </button>
           <button class="filter-tab" data-filter="fork" role="tab" aria-selected="false" type="button">
@@ -271,7 +268,7 @@
 
         <div class="empty-state" id="projects-empty" hidden>
           <p data-i18n="emptyText">Nenhum projeto encontrado com esse filtro. Tente limpar a busca ou trocar a categoria.</p>
-          <button id="reset-filters" class="pixel-btn pixel-btn-amber" type="button" data-i18n="emptyReset">Mostrar todos os projetos</button>
+          <button id="reset-filters" class="pixel-btn pixel-btn-amber" type="button" data-i18n="emptyReset">Mostrar originais</button>
         </div>
       </div>
     </section>

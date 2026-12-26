@@ -13,7 +13,7 @@
 
   const state = {
     lang: loadSavedLang(),
-    filter: 'all',
+    filter: 'original',
     search: '',
     ambientOn: true,
     soundOn: false,
@@ -538,7 +538,9 @@
 
     const query = state.search.trim().toLowerCase();
     const filtered = data.projects.filter((proj) => {
-      const catOk = state.filter === 'all' || (state.filter === 'original' && !proj.fork) || proj.category === state.filter;
+      const catOk = state.filter === 'fork'
+        ? proj.fork
+        : !proj.fork && (state.filter === 'original' || proj.category === state.filter);
       if (!catOk) return false;
       if (!query) return true;
       const hay = [
@@ -637,7 +639,6 @@
 
   function updateCounts() {
     const counts = {
-      all: data.projects.length,
       original: data.projects.filter(p => !p.fork).length,
       fork: data.projects.filter(p => p.fork).length,
       desktop: data.projects.filter((p) => p.category === 'desktop').length,
@@ -670,7 +671,7 @@
       resetBtn.addEventListener('click', () => {
         state.search = '';
         if (searchInput) searchInput.value = '';
-        setCategoryFilter('all');
+        setCategoryFilter('original');
       });
     }
   }
@@ -932,7 +933,7 @@
       }
     ];
 
-    const projectItems = data.projects.map((proj) => ({
+    const projectItems = data.projects.filter(p => !p.fork || state.filter === 'fork').map((proj) => ({
       group: t('cmdGroupProjects'),
       title: proj.title,
       sub: `${proj.stack.slice(0, 3).join(' • ')}${proj.releaseTag ? ` • ${proj.releaseTag}` : ''}`,
