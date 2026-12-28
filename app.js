@@ -560,27 +560,31 @@
 
   const weekMs = 7 * 24 * 60 * 60 * 1000;
   let expiryTimer;
-  function expireBadges() {
-    clearTimeout(expiryTimer);
-    const now = Date.now();
-    let next = Infinity;
-    for (const badge of document.querySelectorAll('.is-new[data-expires]')) {
-      const expires = Number(badge.dataset.expires);
-      if (expires <= now) badge.remove();
-      else next = Math.min(next, expires);
-    }
-    if (Number.isFinite(next)) expiryTimer = setTimeout(expireBadges, next - now + 1);
+  function isNew(project, now = Date.now()) {
+    const age = now - Date.parse(project.created);
+    return age >= 0 && age < weekMs;
   }
-  document.addEventListener('visibilitychange', expireBadges);
+
+  function scheduleExpiry(now) {
+    clearTimeout(expiryTimer);
+    const next = data.projects.reduce((min, p) =>
+      isNew(p, now) ? Math.min(min, Date.parse(p.created) + weekMs) : min, Infinity);
+    if (Number.isFinite(next)) expiryTimer = setTimeout(renderProjects, Math.max(1, next - Date.now() + 1));
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && data.projects.filter(p => isNew(p)).length !==
+        Number(document.querySelector('[data-count="new"]').textContent)) renderProjects();
+  });
 
   function renderProjects() {
     const grid = document.getElementById('projects-grid');
     const empty = document.getElementById('projects-empty');
     if (!grid) return;
 
+    const now = Date.now();
     const query = state.search.trim().toLowerCase();
     const filtered = data.projects.filter((proj) => {
-      const catOk = state.filter === 'fork'
+      const catOk = state.filter === 'new' ? isNew(proj, now) : state.filter === 'fork'
         ? proj.fork
         : !proj.fork && (state.filter === 'original' || proj.category === state.filter);
       if (!catOk) return false;
@@ -605,13 +609,10 @@
     filtered.forEach((proj) => {
       const site = siteUrl(proj.liveUrl);
       const badges = [];
-      const created = Date.parse(proj.created);
-      const age = Date.now() - created;
-      if (age >= 0 && age < weekMs) {
+      if (isNew(proj, now)) {
         badges.push(el('span', {
           className: 'badge-pill is-new',
-          text: state.lang === 'en' ? 'NEW' : 'NOVO',
-          'data-expires': created + weekMs
+          text: state.lang === 'en' ? 'NEW' : 'NOVO'
         }));
       }
       if (proj.releaseTag) {
@@ -683,7 +684,8 @@
 
       grid.appendChild(card);
     });
-    expireBadges();
+    updateCounts(now);
+    scheduleExpiry(now);
   }
 
   function setCategoryFilter(category) {
@@ -696,8 +698,9 @@
     renderProjects();
   }
 
-  function updateCounts() {
+  function updateCounts(now = Date.now()) {
     const counts = {
+      new: data.projects.filter(p => isNew(p, now)).length,
       original: data.projects.filter(p => !p.fork).length,
       fork: data.projects.filter(p => p.fork).length,
       desktop: data.projects.filter((p) => p.category === 'desktop').length,
@@ -712,7 +715,6 @@
   }
 
   function initFilters() {
-    updateCounts();
     document.querySelectorAll('.filter-tab').forEach((tab) => {
       tab.addEventListener('click', () => setCategoryFilter(tab.dataset.filter));
     });
@@ -996,7 +998,7 @@
       }
     ];
 
-    const projectItems = data.projects.filter(p => !p.fork || state.filter === 'fork').map((proj) => ({
+    const projectItems = data.projects.filter(p => state.filter === 'new' ? isNew(p) : !p.fork || state.filter === 'fork').map((proj) => ({
       group: t('cmdGroupProjects'),
       title: proj.title,
       sub: `${proj.stack.slice(0, 3).join(' • ')}${proj.releaseTag ? ` • ${proj.releaseTag}` : ''}`,
@@ -1300,7 +1302,6 @@
           else data.projects.unshift(pengu);
           data.projects.sort((a,b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0)
             || a.repoName.localeCompare(b.repoName));
-          updateCounts();
         }
         data.projects.forEach((proj) => {
           const remote = stats.repos[proj.repoName];
