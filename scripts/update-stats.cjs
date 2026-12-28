@@ -65,7 +65,7 @@ async function fetchJson(url) {
         description: repo.description || '',
         language: repo.language,
         topics: repo.topics || [],
-        created: repo.created_at.slice(0, 10),
+        created: repo.created_at,
         stars,
         updated: (repo.pushed_at || '').slice(0, 10),
         releaseTag

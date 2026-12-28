@@ -532,7 +532,7 @@
   }
 
   const pengu = {
-    title: 'PenguGG', repoName: 'PenguGG', category: 'web',
+    title: 'PenguGG', created: '2026-12-22T15:57:32Z', repoName: 'PenguGG', category: 'web',
     categoryLabel: 'Web', categoryLabelEn: 'Web',
     summary: 'Converse por voz e chat e compartilhe a tela enquanto joga com os amigos.',
     summaryEn: 'Talk, chat and share your screen while playing with friends.',
@@ -557,6 +557,21 @@
   function openSiteLabel(proj) {
     return (state.lang === 'en' ? 'Open site' : 'Abrir site') + ' ↗';
   }
+
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  let expiryTimer;
+  function expireBadges() {
+    clearTimeout(expiryTimer);
+    const now = Date.now();
+    let next = Infinity;
+    for (const badge of document.querySelectorAll('.is-new[data-expires]')) {
+      const expires = Number(badge.dataset.expires);
+      if (expires <= now) badge.remove();
+      else next = Math.min(next, expires);
+    }
+    if (Number.isFinite(next)) expiryTimer = setTimeout(expireBadges, next - now + 1);
+  }
+  document.addEventListener('visibilitychange', expireBadges);
 
   function renderProjects() {
     const grid = document.getElementById('projects-grid');
@@ -590,6 +605,15 @@
     filtered.forEach((proj) => {
       const site = siteUrl(proj.liveUrl);
       const badges = [];
+      const created = Date.parse(proj.created);
+      const age = Date.now() - created;
+      if (age >= 0 && age < weekMs) {
+        badges.push(el('span', {
+          className: 'badge-pill is-new',
+          text: state.lang === 'en' ? 'NEW' : 'NOVO',
+          'data-expires': created + weekMs
+        }));
+      }
       if (proj.releaseTag) {
         badges.push(el('span', { className: 'badge-pill is-release', text: proj.releaseTag }));
       } else if (site) {
@@ -659,6 +683,7 @@
 
       grid.appendChild(card);
     });
+    expireBadges();
   }
 
   function setCategoryFilter(category) {
@@ -1266,12 +1291,15 @@
               highlightsEn: ['Published in ' + formatDateLocale(r.created), 'Public repository of @arilsonbc']
             };
             const project = custom && custom !== pengu && !r.fork ? {...base, ...custom, repoName: name} : base;
+            project.created = r.created;
             if (published) project.liveUrl = published;
             return project;
           });
           const duplicate = data.projects.find(p => !p.fork && (p.repoName.toLowerCase() === 'pengugg' || siteUrl(p.liveUrl) === pengu.liveUrl));
           if (duplicate) duplicate.liveUrl = pengu.liveUrl;
           else data.projects.unshift(pengu);
+          data.projects.sort((a,b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0)
+            || a.repoName.localeCompare(b.repoName));
           updateCounts();
         }
         data.projects.forEach((proj) => {
@@ -1336,7 +1364,7 @@
           repos[r.name] = {
             fork:r.fork, homepage:r.homepage || '', pages:r.has_pages,
             description:r.description || '', language:r.language, topics:r.topics || [],
-            created:r.created_at.slice(0,10), updated:(r.pushed_at || '').slice(0,10),
+            created:r.created_at, updated:(r.pushed_at || '').slice(0,10),
             stars:r.stargazers_count
           };
         }

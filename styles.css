@@ -1033,6 +1033,8 @@ h1, h2, h3 {
 }
 
 .card-badges {
+  flex-wrap: wrap;
+  justify-content: flex-end;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -1046,6 +1048,15 @@ h1, h2, h3 {
   border: 1px solid var(--border-pixel);
   color: var(--text-muted);
   background: rgba(9, 13, 23, 0.55);
+}
+
+.badge-pill.is-new {
+  background: #ffca71;
+  color: #21172d;
+  border-color: #ffe4a8;
+  box-shadow: 0 2px 0 #a25a31;
+  font-weight: 700;
+  letter-spacing: .05em;
 }
 
 .badge-pill.is-live {
