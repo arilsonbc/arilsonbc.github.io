@@ -1225,12 +1225,12 @@
   const toggleLangBtn = document.getElementById('toggle-lang');
   if (toggleLangBtn) toggleLangBtn.addEventListener('click', toggleLanguage);
 
-  async function loadCachedStats() {
-    if (!window.location.protocol.startsWith('http')) return;
-    try {
-      const res = await fetch('./stats-cache.json', { cache: 'no-cache' });
-      if (!res.ok) return;
-      const stats = await res.json();
+  const curated = new Map(data.projects.map(p => [p.repoName.toLowerCase(), p]));
+  let snapshot = {};
+  let lastCatalog = '';
+  function applyCatalog(stats) {
+      const signature = JSON.stringify(stats.repos);
+      if (signature === lastCatalog) return;
       if (stats.profile) {
         if (typeof stats.profile.publicRepos === 'number') {
           data.profile.publicRepos = stats.profile.publicRepos;
@@ -1248,7 +1248,6 @@
       }
       if (stats.repos && typeof stats.repos === 'object') {
         if (stats.catalogVersion === 1) {
-          const curated = new Map(data.projects.map(p => [p.repoName.toLowerCase(), p]));
           data.projects = Object.entries(stats.repos).map(([name, r]) => {
             const custom = curated.get(name.toLowerCase());
             const pages = r.pages && name !== 'arilsonbc.github.io' ? 'https://arilsonbc.github.io/' + encodeURIComponent(name) + '/' : '';
@@ -1286,9 +1285,82 @@
           }
         });
       }
-      applyLanguage();
+      renderProjects();
+      lastCatalog = signature;
+  }
+
+  async function readSnapshot() {
+    try {
+      const res = await fetch('./stats-cache.json', {cache:'no-cache', signal:AbortSignal.timeout(5000)});
+      if (res.ok) {
+        const saved = await res.json();
+        if (saved.catalogVersion === 1) {
+          snapshot = saved.repos;
+          if (!receivedLive) applyCatalog(saved);
+        }
+      }
+    } catch { /* O catálogo inicial continua disponível. */ }
+  }
+
+  let receivedLive = false, busy = false, timer, lastCheck = 0, retryAfter = 0;
+  let checks = 0;
+  async function refreshCatalog() {
+    if (busy || document.hidden || !navigator.onLine) return;
+    clearTimeout(timer);
+    const wait = Math.max(retryAfter, lastCheck + 2000) - Date.now();
+    if (wait > 0) {
+      timer = setTimeout(refreshCatalog, wait);
+      return;
+    }
+    busy = true;
+    lastCheck = Date.now();
+    let delay = ++checks <= 6 ? 10000 : 75000;
+    try {
+      const repos = Object.create(null);
+      for (let page = 1; ; page++) {
+        const res = await fetch(
+          'https://api.github.com/users/arilsonbc/repos?type=owner&sort=created&per_page=100&page=' + page,
+          {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(10000)}
+        );
+        const remaining = Number(res.headers.get('X-RateLimit-Remaining') ?? 60);
+        const reset = Number(res.headers.get('X-RateLimit-Reset')) * 1000;
+        if (remaining <= 3 || res.status === 429 || res.status === 403) {
+          retryAfter = Math.max(reset + 2000, Date.now() + 60000);
+        } else if (remaining < 45 || page > 1) {
+          delay = Math.max(delay, Math.ceil((reset - Date.now()) * page / (remaining - 3)));
+        }
+        if (!res.ok) throw new Error('GitHub ' + res.status);
+        const batch = await res.json();
+        for (const r of batch) {
+          if (r.private !== false || r.owner.login.toLowerCase() !== 'arilsonbc') continue;
+          repos[r.name] = {
+            fork:r.fork, homepage:r.homepage || '', pages:r.has_pages,
+            description:r.description || '', language:r.language, topics:r.topics || [],
+            created:r.created_at.slice(0,10), updated:(r.pushed_at || '').slice(0,10),
+            stars:r.stargazers_count
+          };
+        }
+        if (batch.length < 100) break;
+      }
+      await snapshotReady;
+      const list = Object.values(repos);
+      if (!list.length) return;
+      for (const [name, repo] of Object.entries(repos)) repo.releaseTag = snapshot[name]?.releaseTag || null;
+      if (repos['cofre-expert']) {
+        repos['cofre-expert'].stars = ['facil','medio','dificil','expert'].reduce(
+          (sum, key) => sum + (repos['cofre-' + key]?.stars || 0), 0);
+      }
+      const forkRepos = list.filter(r => r.fork).length;
+      applyCatalog({catalogVersion:1, repos, profile:{
+        publicRepos:list.length, originalRepos:list.length - forkRepos, forkRepos
+      }});
+      receivedLive = true;
     } catch {
-      // Usa snapshot local embarcado em data.js silenciosamente
+      delay = 90000;
+      if (!receivedLive) await snapshotReady;
+    } finally {
+      busy = false;
+      if (!document.hidden) timer = setTimeout(refreshCatalog, Math.max(delay, retryAfter - Date.now()));
     }
   }
 
@@ -1296,5 +1368,11 @@
   initStudioStage();
   initFilters();
   applyLanguage();
-  loadCachedStats();
+  const snapshotReady = readSnapshot();
+  if (location.protocol.startsWith('http')) {
+    refreshCatalog();
+    document.addEventListener('visibilitychange', refreshCatalog);
+    window.addEventListener('focus', refreshCatalog);
+    window.addEventListener('online', refreshCatalog);
+  }
 })();
